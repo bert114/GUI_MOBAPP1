@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GUI_MOBAPP1.MainPage">
+
+    <ContentPage.Resources>
+        
+        <Color x:Key="bg-clr">#FFFFFF</Color>
+        <Color x:Key="text-clr">black</Color>
+        <Color x:Key="neutral300">#eeeeee</Color>
+        <Color x:Key="neutral400">#d3d3d3</Color>
+
+
+
+        <!--slider-->
+        <Color x:Key="primary-clr">#64B5F6</Color>
+        <Color x:Key="secondary-clr">#858585</Color>
+        <Color x:Key="tertiary-clr">#858585</Color>
+    </ContentPage.Resources>
+
+    <Grid x:Name="container" 
+          BackgroundColor="{StaticResource bg-clr}"
+          >
+        <Frame Margin="20,0,20,0" 
+               BackgroundColor="{StaticResource neutral300}" 
+               VerticalOptions="Center"
+               Padding="40,30">
+            
+            <VerticalStackLayout
+                    Spacing="15" 
+                    VerticalOptions="Center">
+
+                <Label FontAttributes="Bold"
+                       TextColor="{StaticResource text-clr}"
+                       FontSize="Large" 
+                       HorizontalTextAlignment="Center" 
+                       Text="Color Maker"
+                       FontFamily="Geometry"/>
+                
+                <Frame CornerRadius="16" 
+                       BackgroundColor="{StaticResource neutral400}"
+                       BorderColor="WhiteSmoke">
+
+                    <!--slider-wrapper-->
+                    <VerticalStackLayout>
+                        <Label Text="Red Value: "
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource text-clr}"
+                               FontFamily="Geometry"/>
+                        <Slider x:Name="sldred"
+                            MaximumTrackColor="{StaticResource tertiary-clr}"
+                            MinimumTrackColor="{StaticResource primary-clr}"
+                            ThumbColor="{StaticResource secondary-clr}"
+                            ThumbImageSource="code1.png"
+                            ValueChanged="sldr_ValueChanged"/>
+                        
+                        
+                        <Label Text="Green Value: "
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource text-clr}"
+                               FontFamily="Geometry"
+                               Margin="0,20,0,0"/>
+                        <Slider x:Name="sldGreen"
+                            MaximumTrackColor="{StaticResource tertiary-clr}"
+                            MinimumTrackColor="{StaticResource primary-clr}"
+                            ThumbColor="{StaticResource secondary-clr}"
+                            ValueChanged="sldr_ValueChanged"
+                            ThumbImageSource="code1.png"
+                            Margin="0,0,0,20"/>
+
+                        
+                        <Label Text="Blue Value: "
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource text-clr}"
+                               FontFamily="Geometry"/>
+                        <Slider x:Name="sldBlue"
+                                MaximumTrackColor="{StaticResource tertiary-clr}"
+                                MinimumTrackColor="{StaticResource primary-clr}"
+                                ThumbColor="{StaticResource secondary-clr}"
+                                ValueChanged="sldr_ValueChanged"
+                                ThumbImageSource="code1.png"
+                                />
+
+                        
+                        
+                        <Entry 
+                               x:Name="hexInput"
+                               Placeholder="Enter Hexcode" 
+                               Background="White" 
+                               HeightRequest="10" 
+                               PlaceholderColor="Black"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource text-clr}"
+                               Margin="0 ,30,0,0"
+                               TextChanged="hexInput_TextChanged"
+                               FontFamily="Geometry"
+                               />
+                    </VerticalStackLayout>
+                    
+                </Frame>
+                
+                
+
+
+                
+                <!--result indicator-->
+                <Frame 
+                       Padding="10" 
+                       BorderColor="WhiteSmoke"
+                       Margin="0,0,0,35"
+                       CornerRadius="20000"
+                       WidthRequest="110"
+                       HeightRequest="110"
+                       BackgroundColor="{StaticResource neutral400}"
+                       x:Name="rstclr"
+                        >
+                    <VerticalStackLayout Spacing="10" 
+                                         VerticalOptions="CenterAndExpand"
+                                         >
+                        
+                        <!--displayHexCode-->
+                        <Label
+                            HorizontalTextAlignment="Center"
+                            Text="HEX Value:"
+                            VerticalOptions="Center"
+                            TextColor="{StaticResource text-clr}"
+                            x:Name="lblHexDynamic"
+                            FontFamily="Geometry"/>
+
+                        <Label x:Name="lblHex"
+                            Text="#000000"
+                            VerticalOptions="Center"
+                            TextColor="{StaticResource text-clr}"
+                            HorizontalTextAlignment="Center"
+                            FontFamily="Geometry"
+                           />
+                    </VerticalStackLayout>
+                </Frame>
+
+
+
+                <!--Random-btn-->
+                <Button x:Name="randomColorBtn" 
+                        Text="Generate Random Color "
+                        BackgroundColor="{StaticResource primary-clr}"
+                        Clicked="randomColorBtn_Clicked"
+                        FontFamily="Geometry"
+                        FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+
+</ContentPage>
